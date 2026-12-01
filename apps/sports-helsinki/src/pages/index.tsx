@@ -144,6 +144,7 @@ export async function getStaticProps(context: GetStaticPropsContext) {
         e
       );
       return {
+        revalidate: 60,
         props: {
           previewToken: '',
           ...(await serverSideTranslationsWithCommon(DEFAULT_LANGUAGE, [

@@ -6,3 +6,4 @@ graphql.tsx
 **/build/**
 **/tmp/**
 **/critical-hds-styles.css
+**/pnpm-lock.yaml

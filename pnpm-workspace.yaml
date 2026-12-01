@@ -58,3 +58,5 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - body-parser@2.4.0
+  # 3.7.6 hangs with Chrome 158 in the browser tests
+  - testcafe@3.7.8

@@ -1,5 +1,6 @@
 import type { ApolloClient, NormalizedCacheObject } from '@apollo/client';
 import {
+  HARDCODED_LANGUAGES,
   getGlobalCMSData,
   getLanguageOrDefault,
 } from '@events-helsinki/components';
@@ -11,6 +12,8 @@ import AppConfig from './AppConfig';
 type SportsContext = {
   apolloClient: ApolloClient<NormalizedCacheObject>;
 };
+
+const CMS_OUTAGE_REVALIDATE_SECONDS = 60;
 
 export type SportsGlobalPageProps<P = Record<string, unknown>> = {
   initialApolloState: NormalizedCacheObject;
@@ -24,12 +27,36 @@ export default async function getSportsStaticProps<P = Record<string, unknown>>(
 ) {
   const language = getLanguageOrDefault(context.locale);
   const apolloClient = initializeSportsApolloClient();
+  const isBuild = context.revalidateReason === 'build';
+  let globalCmsData: Awaited<ReturnType<typeof getGlobalCMSData>>;
+  let globalCmsUnavailable = false;
 
   try {
-    const globalCmsData = await getGlobalCMSData({
+    globalCmsData = await getGlobalCMSData({
       client: apolloClient,
       context,
     });
+  } catch (e: unknown) {
+    if (!isBuild) {
+      staticGenerationLogger.error(
+        `Error while generating a page (with locale "${context.locale}"):`,
+        e
+      );
+      throw e;
+    }
+
+    // Don't fail the whole build because of a CMS outage:
+    // render without the menus and regenerate the page soon.
+    staticGenerationLogger.warn(
+      `CMS unavailable during build (locale "${context.locale}"); ` +
+        'generating without global menus and retrying via revalidation.',
+      e
+    );
+    globalCmsData = { languages: HARDCODED_LANGUAGES };
+    globalCmsUnavailable = true;
+  }
+
+  try {
     const result = await tryToGetPageProps({ apolloClient });
     const props =
       'props' in result
@@ -45,10 +72,26 @@ export default async function getSportsStaticProps<P = Record<string, unknown>>(
       // Apply revalidate, allow it to be overwritten
       revalidate: AppConfig.defaultRevalidate,
       ...result,
+      ...(globalCmsUnavailable
+        ? { revalidate: CMS_OUTAGE_REVALIDATE_SECONDS }
+        : {}),
       props,
     };
   } catch (e: unknown) {
-    // Generic error handling
+    // The global CMS data failed too, so the page's own CMS data is most likely
+    // unavailable as well. Skip the page for now and retry it via revalidation.
+    if (isBuild && globalCmsUnavailable) {
+      staticGenerationLogger.warn(
+        `CMS unavailable during build (locale "${context.locale}"); skipping the page.`,
+        e
+      );
+
+      return {
+        notFound: true,
+        revalidate: CMS_OUTAGE_REVALIDATE_SECONDS,
+      };
+    }
+
     staticGenerationLogger.error(
       `Error while generating a page (with locale "${context.locale}"):`,
       e

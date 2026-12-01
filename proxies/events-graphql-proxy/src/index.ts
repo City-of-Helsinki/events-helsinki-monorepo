@@ -25,7 +25,7 @@ const config: ServerConfig = {
   sentryEnvironment: AppConfig.sentryEnvironment,
   debug: AppConfig.debug,
   serverPort: AppConfig.serverPort,
-  disableWinstonLogging: AppConfig.enableWinstonLogging,
+  disableWinstonLogging: !AppConfig.enableWinstonLogging,
   introspection: AppConfig.enableIntrospection,
   formatError: (formattedError, _error) => {
     const code = formattedError?.extensions?.code as string;

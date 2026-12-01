@@ -16,7 +16,7 @@ const config: ServerConfig = {
   sentryEnvironment: AppConfig.sentryEnvironment,
   debug: AppConfig.debug,
   serverPort: AppConfig.serverPort,
-  disableWinstonLogging: AppConfig.enableWinstonLogging,
+  disableWinstonLogging: !AppConfig.enableWinstonLogging,
   introspection: AppConfig.enableIntrospection,
   languages: [...AppConfig.supportedLocales],
   release: AppConfig.release,

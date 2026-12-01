@@ -23,6 +23,7 @@ import {
   BreadcrumbContainer,
   PreviewNotification,
 } from '@events-helsinki/components';
+import { logger } from '@events-helsinki/components/loggers/logger';
 import type { BreadcrumbListItem } from 'hds-react';
 import type { GetStaticPropsContext, NextPage } from 'next';
 import dynamic from 'next/dynamic';
@@ -41,11 +42,17 @@ const CombinedSearchPageNoSSR = dynamic(
   }
 );
 
-const Search: NextPage<{
-  page: PageType;
+type SearchPageProps = {
+  page: PageType | null;
   previewToken: string;
   breadcrumbs?: BreadcrumbListItem[];
-}> = ({ page, breadcrumbs, previewToken }) => {
+};
+
+const Search: NextPage<SearchPageProps> = ({
+  page,
+  breadcrumbs,
+  previewToken,
+}) => {
   const { footerMenu } = useContext(NavigationContext);
 
   const { resilientT } = useResilientTranslation();
@@ -91,31 +98,49 @@ export default Search;
 
 export async function getStaticProps(context: GetStaticPropsContext) {
   const previewData = context.previewData as PreviewDataObject;
-  return getSportsStaticProps(context, async () => {
+  return getSportsStaticProps<SearchPageProps>(context, async () => {
     const language = getLanguageOrDefault(context.locale);
-    const { data: pageData } = await sportsApolloClient.query<
-      PageQuery,
-      PageQueryVariables
-    >({
-      query: PageDocument,
-      variables: {
-        id: `/${language}${ROUTES.SEARCH}/`,
-      },
-      fetchPolicy: 'no-cache',
-      ...(previewData?.token && {
-        context: {
-          headers: {
-            authorization: previewData.token,
-          },
+    let pageData: PageQuery | undefined;
+    try {
+      const { data } = await sportsApolloClient.query<
+        PageQuery,
+        PageQueryVariables
+      >({
+        query: PageDocument,
+        variables: {
+          id: `/${language}${ROUTES.SEARCH}/`,
         },
-      }),
-    });
+        fetchPolicy: 'no-cache',
+        ...(previewData?.token && {
+          context: {
+            headers: {
+              authorization: previewData.token,
+            },
+          },
+        }),
+      });
+      pageData = data;
+    } catch (error: unknown) {
+      logger.error('Error while fetching search page data from the CMS', error);
+    }
+    // The CMS is unavailable: show the search without its CMS content
+    // and try again soon, instead of caching a 404.
     if (!pageData) {
       return {
-        notFound: true,
+        revalidate: 60,
+        props: {
+          page: null,
+          ...(await serverSideTranslationsWithCommon(language, [
+            'event',
+            'search',
+            'venue',
+            'home',
+          ])),
+          previewToken: previewData?.token ?? '',
+        },
       };
     }
-    const page = pageData.page;
+    const page = pageData.page ?? null;
 
     const pageBreadcrumbs = getBreadcrumbsFromPage(page);
     const extendedBreadcrumbs = cmsHelper.withCurrentPageBreadcrumb(

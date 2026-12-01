@@ -14,7 +14,6 @@ import type {
 import { PageByTemplateDocument } from '@city-of-helsinki/react-helsinki-headless-cms/apollo';
 import type { PreviewDataObject } from '@events-helsinki/components';
 import {
-  DEFAULT_LANGUAGE,
   getQlLanguage,
   NavigationContext,
   Navigation,
@@ -46,7 +45,7 @@ const RHHCPageContentNoSSR = dynamic(
 );
 
 const HomePage: NextPage<{
-  page: PageType;
+  page: PageType | null;
   previewToken: string;
   locale: string;
 }> = ({ page, locale, previewToken }) => {
@@ -92,8 +91,8 @@ const HomePage: NextPage<{
 
 export async function getStaticProps(context: GetStaticPropsContext) {
   return getSportsStaticProps(context, async ({ apolloClient }) => {
+    const language = getLanguageOrDefault(context.locale);
     try {
-      const language = getLanguageOrDefault(context.locale);
       const previewData = context.previewData as PreviewDataObject;
       const { data: pageData } = await apolloClient.query<
         PageByTemplateQuery,
@@ -113,10 +112,10 @@ export async function getStaticProps(context: GetStaticPropsContext) {
           },
         }),
       });
+      // The client keeps CMS errors as results, so missing data means the CMS
+      // is unavailable. The landing page must still be shown without it.
       if (!pageData) {
-        return {
-          notFound: true,
-        };
+        throw new Error('The front page data is missing from the CMS response');
       }
       const page = pageData.pageByTemplate;
 
@@ -147,7 +146,7 @@ export async function getStaticProps(context: GetStaticPropsContext) {
         revalidate: 60,
         props: {
           previewToken: '',
-          ...(await serverSideTranslationsWithCommon(DEFAULT_LANGUAGE, [
+          ...(await serverSideTranslationsWithCommon(language, [
             'home',
             'search',
             'event',

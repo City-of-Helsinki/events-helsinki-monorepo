@@ -25,6 +25,7 @@ import {
   getFilteredBreadcrumbs,
   BreadcrumbContainer,
 } from '@events-helsinki/components';
+import { logger } from '@events-helsinki/components/loggers/logger';
 import type { BreadcrumbListItem } from 'hds-react';
 import type { GetStaticPropsContext } from 'next';
 import dynamic from 'next/dynamic';
@@ -81,16 +82,38 @@ export default function CookieConsent({
 export async function getStaticProps(context: GetStaticPropsContext) {
   return getSportsStaticProps(context, async ({ apolloClient }) => {
     const language = getLanguageOrDefault(context.locale);
-    const { data: pageBreadcrumbTitleData } = await apolloClient.query<
-      PageByTemplateBreadcrumbTitleQuery,
-      PageByTemplateBreadcrumbTitleQueryVariables
-    >({
-      query: PageByTemplateBreadcrumbTitleDocument,
-      variables: {
-        template: TemplateEnum.FrontPage,
-        language: getQlLanguage(language).toLocaleLowerCase(),
-      },
-    });
+    let pageBreadcrumbTitleData: PageByTemplateBreadcrumbTitleQuery | undefined;
+    try {
+      const { data } = await apolloClient.query<
+        PageByTemplateBreadcrumbTitleQuery,
+        PageByTemplateBreadcrumbTitleQueryVariables
+      >({
+        query: PageByTemplateBreadcrumbTitleDocument,
+        variables: {
+          template: TemplateEnum.FrontPage,
+          language: getQlLanguage(language).toLocaleLowerCase(),
+        },
+      });
+      pageBreadcrumbTitleData = data;
+    } catch (error: unknown) {
+      logger.error(
+        'Error while fetching cookie consent breadcrumb data from the CMS',
+        error
+      );
+    }
+    // The CMS is unavailable: show the page with only its own breadcrumb
+    // and try again soon, instead of failing or caching a 404.
+    if (!pageBreadcrumbTitleData) {
+      return {
+        revalidate: 60,
+        props: {
+          breadcrumbs: [
+            { title: cookieConsentBreadcrumbTitle[language], path: null },
+          ],
+          ...(await serverSideTranslationsWithCommon(language)),
+        },
+      };
+    }
     const breadcrumbs: BreadcrumbListItem[] = [
       ...getFilteredBreadcrumbs(
         getBreadcrumbsFromPage(

@@ -1,4 +1,4 @@
-import { isPast, isThisWeek, isToday } from 'date-fns';
+import { addHours, isPast, isThisWeek, isToday } from 'date-fns';
 import capitalize from 'lodash/capitalize';
 import type { TFunction } from 'next-i18next/pages';
 
@@ -33,7 +33,15 @@ export const getLargeEventCardId = (id: string): string =>
  * @return {boolean}
  */
 export const isEventClosed = (event: EventFields): boolean => {
-  return !!event.endTime && isPast(new Date(event.endTime));
+  if (event.endTime) {
+    return isPast(new Date(event.endTime));
+  }
+  if (!event.startTime) {
+    return false;
+  }
+
+  const endTime = addHours(new Date(event.startTime), 24);
+  return Date.now() >= endTime.getTime();
 };
 
 /**

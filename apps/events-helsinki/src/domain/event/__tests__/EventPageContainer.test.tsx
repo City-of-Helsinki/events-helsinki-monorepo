@@ -207,6 +207,20 @@ it('should show error info when event is closed', async () => {
   });
 });
 
+it('should show error info when event has no end time and its start time has passed', async () => {
+  advanceTo('2020-10-10');
+  renderComponent({ event: { ...event, endTime: null }, loading: false });
+
+  await waitForLoadingCompleted();
+  await waitFor(() => {
+    expect(
+      screen.getByRole('heading', {
+        name: translations.event.hero.titleEventClosed,
+      })
+    ).toBeInTheDocument();
+  });
+});
+
 it("should show error info when event doesn't exist", async () => {
   const mocks = [
     {

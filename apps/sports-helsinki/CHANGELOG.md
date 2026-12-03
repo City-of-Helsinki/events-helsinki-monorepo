@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.6.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/sports-helsinki-v2.6.1...sports-helsinki-v2.6.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **components:** Keep filesystem service out of client exports ([60cc6e1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/60cc6e1ab1afcb3dbb12830d90e3029d0200a602))
+* Export PostCSS configs as default objects ([6a28a62](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/6a28a62c5c502384b148f133746971ea026642f2))
+* Keep build working when the CMS is unavailable ([2c68161](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/2c68161094f7e81ec54771716fece4ebeac087c6))
+* Propagate CMS menu errors and omit missing menus in all apps ([3b030a1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/3b030a15475197835a987f38352d8b542def269b))
+* Resolve dev server crash after Next.js 16 upgrade ([e2131f5](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/e2131f5a88d56d7b32872d7e232c1caeddaadbc4))
+* Show pages without CMS content when the CMS is unavailable ([3857b41](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/3857b41ffc85f0b0c49aab3d763ba8faa08a4b96))
+* **styles:** Resolve HDS Sass imports and card CSS ([dbdb2c1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/dbdb2c1499b2a07c0d86f42af350f79a48858f1b))
+
+
+### Dependencies
+
+* Bump next from 16.4.1 to 16.4.6 ([b2431a5](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/b2431a509f09b34c34756f68f11cf2bba69623d4))
+* Update testcafe to version 3.7.8 across multiple packages ([d00fc68](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/d00fc68b2c163b0b6400e055a54f89887b4aea82))
+
 ## [2.6.1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/sports-helsinki-v2.6.0...sports-helsinki-v2.6.1) (2026-11-26)
 
 

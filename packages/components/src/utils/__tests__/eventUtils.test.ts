@@ -21,6 +21,7 @@ import {
   getKeywordList,
   getLocationId,
   getServiceMapUrl,
+  isEventClosed,
 } from '../../utils/eventUtils';
 
 describe('getKeywordList function', () => {
@@ -184,6 +185,33 @@ describe('getEventFields function', () => {
 
     expect(thisWeek).toBe(false);
     expect(today).toBe(false);
+  });
+});
+
+describe('isEventClosed function', () => {
+  const event = fakeEvent({
+    startTime: '2020-10-05T07:00:00.000Z',
+    endTime: null,
+  }) as EventFieldsFragment;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('should not consider an event closed before midnight on its start date', () => {
+    vi.setSystemTime(new Date('2020-10-05T20:59:59.999Z'));
+
+    expect(isEventClosed(event)).toBe(false);
+  });
+
+  it('should consider an event closed at midnight on the following local date', () => {
+    vi.setSystemTime(new Date('2020-10-05T21:00:00.000Z'));
+
+    expect(isEventClosed(event)).toBe(true);
   });
 });
 

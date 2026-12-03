@@ -1,4 +1,5 @@
-import { isPast, isThisWeek, isToday } from 'date-fns';
+import { addDays, isPast, isThisWeek, isToday, startOfDay } from 'date-fns';
+import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 import capitalize from 'lodash/capitalize';
 import type { TFunction } from 'next-i18next/pages';
 
@@ -33,7 +34,19 @@ export const getLargeEventCardId = (id: string): string =>
  * @return {boolean}
  */
 export const isEventClosed = (event: EventFields): boolean => {
-  return !!event.endTime && isPast(new Date(event.endTime));
+  if (event.endTime) {
+    return isPast(new Date(event.endTime));
+  }
+  if (!event.startTime) {
+    return false;
+  }
+
+  const timeZone = 'Europe/Helsinki';
+  const startDate = toZonedTime(new Date(event.startTime), timeZone);
+  const nextDayStart = addDays(startOfDay(startDate), 1);
+  const endTime = fromZonedTime(nextDayStart, timeZone);
+
+  return Date.now() >= endTime.getTime();
 };
 
 /**

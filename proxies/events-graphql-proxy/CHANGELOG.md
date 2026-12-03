@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-graphql-proxy-v1.10.0...events-graphql-proxy-v1.10.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* Correct inverted Winston logging flag in proxies ([4e31447](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/4e314474ce000798e6af9c704ddd5d33ee1ad257))
+
 ## [1.10.0](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-graphql-proxy-v1.9.0...events-graphql-proxy-v1.10.0) (2026-11-02)
 
 

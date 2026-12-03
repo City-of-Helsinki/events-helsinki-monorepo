@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.6.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/hobbies-helsinki-v3.6.1...hobbies-helsinki-v3.6.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **components:** Keep filesystem service out of client exports ([60cc6e1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/60cc6e1ab1afcb3dbb12830d90e3029d0200a602))
+* Export PostCSS configs as default objects ([6a28a62](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/6a28a62c5c502384b148f133746971ea026642f2))
+* Propagate CMS menu errors and omit missing menus in all apps ([3b030a1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/3b030a15475197835a987f38352d8b542def269b))
+* Require Node ^24.15.0 to match isomorphic-dompurify ([297cafa](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/297cafa1a754e187e0ea5b18d9def578f3f96820))
+* Resolve dev server crash after Next.js 16 upgrade ([e2131f5](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/e2131f5a88d56d7b32872d7e232c1caeddaadbc4))
+* **styles:** Resolve HDS Sass imports and card CSS ([dbdb2c1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/dbdb2c1499b2a07c0d86f42af350f79a48858f1b))
+
+
+### Dependencies
+
+* Bump next from 16.4.1 to 16.4.6 ([b2431a5](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/b2431a509f09b34c34756f68f11cf2bba69623d4))
+* Update testcafe to version 3.7.8 across multiple packages ([d00fc68](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/d00fc68b2c163b0b6400e055a54f89887b4aea82))
+
 ## [3.6.1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/hobbies-helsinki-v3.6.0...hobbies-helsinki-v3.6.1) (2026-11-26)
 
 

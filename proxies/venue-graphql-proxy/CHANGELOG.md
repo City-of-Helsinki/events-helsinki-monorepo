@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.3](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/venue-graphql-proxy-v1.9.2...venue-graphql-proxy-v1.9.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* Correct inverted Winston logging flag in proxies ([4e31447](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/4e314474ce000798e6af9c704ddd5d33ee1ad257))
+
 ## [1.9.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/venue-graphql-proxy-v1.9.1...venue-graphql-proxy-v1.9.2) (2026-11-26)
 
 

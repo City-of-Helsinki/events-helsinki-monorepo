@@ -91,7 +91,7 @@
     "react-leaflet": "4.2.1",
     "react-scroll": "^1.9.3",
     "react-toastify": "^11.0.5",
-    "sanitize-html": "^2.18.1"
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.3](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-helsinki-v2.5.2...events-helsinki-v2.5.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* Close events 24 hours after start when end time is missing ([b48a14a](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/b48a14ab45f6938af1cc6923f0825e5c6716068b))
+
 ## [2.5.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-helsinki-v2.5.1...events-helsinki-v2.5.2) (2026-12-03)
 
 

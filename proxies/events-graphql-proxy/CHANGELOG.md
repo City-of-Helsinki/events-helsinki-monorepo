@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-graphql-proxy-v1.10.1...events-graphql-proxy-v1.10.2) (2027-01-02)
+
+
+### Dependencies
+
+* Bump vite from 8.3.4 to 8.3.7 ([5d64873](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/5d648734169bee20cbbd45e54ac9d08f7b6dd38a))
+
 ## [1.10.1](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-graphql-proxy-v1.10.0...events-graphql-proxy-v1.10.1) (2026-12-03)
 
 

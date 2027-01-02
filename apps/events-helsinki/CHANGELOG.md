@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.5.3](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-helsinki-v2.5.2...events-helsinki-v2.5.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* Close events 24 hours after start when end time is missing ([b48a14a](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/b48a14ab45f6938af1cc6923f0825e5c6716068b))
+
+
+### Dependencies
+
+* Bump sanitize-html from 2.18.1 to 2.18.2 ([028d0ba](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/028d0ba095003689cede494c1bc5b1d34d726a41))
+* Bump vite from 8.3.4 to 8.3.7 ([5d64873](https://github.com/City-of-Helsinki/events-helsinki-monorepo/commit/5d648734169bee20cbbd45e54ac9d08f7b6dd38a))
+
 ## [2.5.2](https://github.com/City-of-Helsinki/events-helsinki-monorepo/compare/events-helsinki-v2.5.1...events-helsinki-v2.5.2) (2026-12-03)
 
 
